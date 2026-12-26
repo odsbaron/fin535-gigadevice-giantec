@@ -1,0 +1,5 @@
+English text coverage 880 Word paragraphs and cells matched in PDF. Two figures and 60 unique hyperlink targets checked.
+FIN535_Group3_GigaDevice_Giantec_Final_Report  •  22 pages, 23 editable tables, titles and page bounds passed. Embedded fonts TimesNewRomanPS-BoldMT, TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Group3_估值与答辩提要  •  2 pages, 2 editable tables, titles and page bounds passed. Embedded fonts STKaitiSC-Bold, STKaitiSC-Regular, TimesNewRomanPS-BoldMT, TimesNewRomanPSMT
+Recalculated 720 combinations of terms and assumptions, 30 annual cash flows and both standalone equity valuations in all three operating cases. Checked displayed values in Tables 6, 8, 16, 17 and 18 against the model.
+These checks verify transcription, arithmetic and rendering. They do not validate customer orders or confer instructor, shareholder or regulatory approval.

@@ -1,0 +1,41 @@
+﻿Valuation,Synergy,Seller minimum,Buyer maximum,Internal cash ceiling,Minimum external funds if values compatible,Feasible with assumed 1200 facility
+Base,No cost or benefit,0.5331320001075074,None,0.4014655666702961,Infeasible,False
+Base,Costs only,0.533729458553042,None,0.39687300680618026,Infeasible,False
+Base,Overlap only,0.5335328003778529,None,0.39687300680618026,Infeasible,False
+Base,Timing only,0.5332246456646293,None,0.39687300680618026,Infeasible,False
+Base,Mixed,0.5316777447207199,None,0.39687300680618026,Infeasible,False
+Base,Mixed delayed,0.5319879445988829,None,0.39687300680618026,Infeasible,False
+Base,Lost access,0.5367862038314918,None,0.39687300680618026,Infeasible,False
+Base,Stretch,0.5202661930030038,None,0.39687300680618026,Infeasible,False
+High target,No cost or benefit,0.4821538216787282,0.437221734773082,0.4014655666702961,Infeasible,False
+High target,Costs only,0.4828887760189424,0.4228915690152969,0.39687300680618026,Infeasible,False
+High target,Overlap only,0.482646882657019,0.4276125093402693,0.39687300680618026,Infeasible,False
+High target,Timing only,0.4822678016447297,0.435002014915218,0.39687300680618026,Infeasible,False
+High target,Mixed,0.4803640330020092,0.47194954279197093,0.39687300680618026,Infeasible,False
+High target,Mixed delayed,0.4807459059722053,0.46456003721702255,0.39687300680618026,Infeasible,False
+High target,Lost access,0.48664577340290344,0.34899651326380166,0.39687300680618026,Infeasible,False
+High target,Stretch,0.4662771608540697,0.7371505546399083,0.39687300680618026,1077.0371944655262,True
+Both high,No cost or benefit,0.0,None,0.4014655666702961,Infeasible,False
+Both high,Costs only,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Overlap only,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Timing only,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Mixed,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Mixed delayed,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Lost access,0.0,None,0.39687300680618026,Infeasible,False
+Both high,Stretch,0.0,None,0.39687300680618026,Infeasible,False
+Market,No cost or benefit,0.0,None,0.4014655666702961,Infeasible,False
+Market,Costs only,0.0,None,0.39687300680618026,Infeasible,False
+Market,Overlap only,0.0,None,0.39687300680618026,Infeasible,False
+Market,Timing only,0.0,None,0.39687300680618026,Infeasible,False
+Market,Mixed,0.0,None,0.39687300680618026,Infeasible,False
+Market,Mixed delayed,0.0,None,0.39687300680618026,Infeasible,False
+Market,Lost access,0.0,None,0.39687300680618026,Infeasible,False
+Market,Stretch,0.0,None,0.39687300680618026,Infeasible,False
+Market target,No cost or benefit,0.4799499559510485,0.4799499559510485,0.4014655666702961,1217.947363524595,False
+Market target,Costs only,0.4806911748084625,0.4656197901932634,0.39687300680618026,Infeasible,False
+Market target,Overlap only,0.48044722061294093,0.4703407305182361,0.39687300680618026,Infeasible,False
+Market target,Timing only,0.4800649080326928,0.4777302360931848,0.39687300680618026,Infeasible,False
+Market target,Mixed,0.47814487423078744,0.5146777639699375,0.39687300680618026,1261.2043944743518,False
+Market target,Mixed delayed,0.47853001461236094,0.5072882583949894,0.39687300680618026,1267.1811335000757,False
+Market target,Lost access,0.48448005577238384,0.3917247344417682,0.39687300680618026,Infeasible,False
+Market target,Stretch,0.4639357812780183,0.7798787758178752,0.39687300680618026,1040.7028723436943,True

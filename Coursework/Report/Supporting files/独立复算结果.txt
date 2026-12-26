@@ -1,0 +1,36 @@
+Slide count / total seconds / notes word count through slide 29 30 870 1284
+GigaDevice Downside 99.28396
+GigaDevice Base 150.39093
+GigaDevice Upside 217.03089
+Giantec Downside 26.71402
+Giantec Base 45.37366
+Grid 0.09 [56.86, 60.01, 64.25]
+Grid 0.1 [51.33, 53.43, 56.15]
+Grid 0.11 [46.97, 48.42, 50.21]
+Grid 0.1174929172 [44.27, 45.37, 46.71]
+Grid 0.13 [40.57, 41.27, 42.1]
+Giantec Upside 79.66898
+20 VWAP, premium %, above bid 80.911 20.132 0
+30 VWAP, premium %, above bid 85.941 13.1 4
+60 VWAP, premium %, above bid 112.806 -13.835 33
+120 VWAP, premium %, above bid 139.098 -30.121 93
+Saved / pure timing after costs / with savings / mixed / stretch 23.478879091397168 -34.518318389211046 -11.039439297813878 172.7134743061309 1491.6503943053385
+Annual premium FV threshold as of Dec15/Dec31 685.1396535698459 682.2831248837576
+Rows / no credit / credit / corrected no credit / corrected credit / internal test flips [4040, 0, 2, 0, 2, 5]
+No costs: K, K0, cash required for 40%, corrected surplus 6158.80988211 6230.07878322 6207.33562272 22.743160500000158
+Fractions 0.39687300680618026 0.4014655666702961 0.4742008700270944
+Feasible for both parties High target Stretch minimum cash % 46.627716085406945 funding required 1077.0371944655217
+Feasible for both parties Market target No cost or benefit minimum cash % 47.99499559510483 funding required 1217.9473635245931
+Feasible for both parties Market target Mixed minimum cash % 47.81448742307872 funding required 1261.204394474349
+Feasible for both parties Market target Mixed delayed minimum cash % 47.853001461236076 funding required 1267.181133500073
+Feasible for both parties Market target Stretch minimum cash % 46.393578127801824 funding required 1040.7028723436924
+cash % / NPV / seller / cash gap / buyer req / seller req / order share % 39.69 1596.2947158290654 79.01353400218558 0.418889533919355 -200.5340187056281 7088.39965291573 117.29701943539261
+cash % / NPV / seller / cash gap / buyer req / seller req / order share % 46.62 1279.5031215967235 80.99777618472052 1075.8397861701606 144.11899720521978 1498.6831756122847 25.115978887561102
+cash % / NPV / seller / cash gap / buyer req / seller req / order share % 47.0 1262.012018964043 81.10733270166955 1134.8094745859999 163.0177195783981 1149.9015472435858 19.364157027268142
+cash % / NPV / seller / cash gap / buyer req / seller req / order share % 47.42008700270944 1242.6611006161613 81.22853828021313 1199.999999999999 183.91010809625732 758.4590661060502 12.908807212586638
+cash % / NPV / seller / cash gap / buyer req / seller req / order share % 50.0 1123.481539657958 81.97502624408204 1600.3596462900005 312.2181593666446 -1789.7768720703898 5.5497665017972615
+47%, orders realized 1 (1262.012018959621, 81.1073327016681)
+47%, orders realized 0.8 (974.0224614754694, 81.01210941192474)
+47%, orders realized 0.75 (902.0250721044265, 80.98830358948891)
+Beta low case, cash limits and credit headroom reflect classroom assumptions only.
+Independent tests passed for 15 order cases, 120 transactions and 4,040 funding checks.

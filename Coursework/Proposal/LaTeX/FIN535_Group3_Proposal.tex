@@ -1,0 +1,166 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% FIN 535 | Group 3 | Final Project Proposal
+% Compile with MacTeX/TeX Live and Times New Roman installed:
+%   latexmk -xelatex -interaction=nonstopmode -halt-on-error FIN535_Group3_Proposal.tex
+% Edit the source records below. The generated -refs.bib is overwritten on each run.
+\documentclass[stu,12pt,letterpaper,floatsintext]{apa7}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[Ligatures=TeX]
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa,sorting=apa]{biblatex}
+\usepackage{url}
+\urlstyle{same}
+\setlength{\bibhang}{0.5in}
+\setlength{\bibitemsep}{0pt}
+\hypersetup{hidelinks,bookmarksnumbered=false,
+  pdftitle={GigaDevice’s Proposed Acquisition of Giantec},
+  pdfauthor={Group 3},pdfsubject={FIN 535 Final Project Proposal (Topic 2)},
+  pdflang={en-US},pdfdisplaydoctitle=true}
+
+% The eight original sources travel with this file.
+\begin{filecontents*}[overwrite]{\jobname-refs.bib}
+@online{giantecH1,
+  author = {{Giantec Semiconductor Corporation}},
+  title = {2026 interim report},
+  titleaddon = {In {Chinese}},
+  date = {2026-08-15},
+  url = {https://static.cninfo.com.cn/finalpage/2026-08-15/1225475815.PDF#page=12}
+}
+@online{giantecQ3,
+  author = {{Giantec Semiconductor Corporation}},
+  title = {{Q3} 2026 report},
+  titleaddon = {In {Chinese}},
+  date = {2026-10-24},
+  url = {https://static.cninfo.com.cn/finalpage/2026-10-24/1225620951.PDF#page=4}
+}
+@online{vesting,
+  author = {{Giantec Semiconductor Corporation}},
+  title = {Restricted share vesting and listing under the 2023 and 2025 plans},
+  titleaddon = {Announcement {No.} 2026-060, in {Chinese}},
+  date = {2026-11-10},
+  url = {https://static.cninfo.com.cn/finalpage/2026-11-10/1225664286.PDF#page=12}
+}
+@online{pmic,
+  author = {{GigaDevice Semiconductor Inc.}},
+  title = {{ASSP} for {DDR}},
+  url = {https://www.gigadevice.com/product/analog/assp/assp-for-ddr/pmic-for-ddr}
+}
+@online{gigadeviceQ3,
+  author = {{GigaDevice Semiconductor Inc.}},
+  title = {{Q3} 2026 report},
+  titleaddon = {In {Chinese}},
+  date = {2026-10-30},
+  url = {https://static.cninfo.com.cn/finalpage/2026-10-30/1225641959.PDF#page=11}
+}
+@online{kingston,
+  author = {{Kingston Technology}},
+  title = {{DDR4} vs {DDR5} {DRAM}: The differences in performance, compatibility, and platform support},
+  date = {2026-09},
+  url = {https://www.kingston.com/unitedkingdom/en/blog/pc-performance/ddr-memory-generation-differences}
+}
+@online{montage,
+  author = {{Montage Technology Co., Ltd.}},
+  title = {Global offering},
+  titleaddon = {Prospectus in {Chinese}},
+  date = {2026-01-30},
+  url = {https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000008_c.pdf}
+}
+@online{price,
+  author = {{Stock Analysis}},
+  title = {{Giantec Semiconductor Corporation (SHA: 688123)} stock price history},
+  urldate = {2026-12-19},
+  url = {https://stockanalysis.com/quote/sha/688123/history/}
+}
+\end{filecontents*}
+\addbibresource{\jobname-refs.bib}
+% Give the long Kingston URL its own line. Prefer breaks at path separators.
+\DeclareFieldFormat{url}{\iffieldequalstr{entrykey}{kingston}{\newline}{}\url{#1}\nopunct}
+\setcounter{biburlucpenalty}{9500}
+\setcounter{biburllcpenalty}{9500}
+\setcounter{biburlnumpenalty}{9500}
+
+% Title page
+\title{GigaDevice’s Proposed Acquisition of Giantec}
+\shorttitle{}
+\authorsnames{\textbf{Group 3}\\
+  Daisong Ou\\
+  Haowen Zheng\\
+  Jiangnan Xu\\
+  Lei Wang\\
+  Guancheng Wang}
+\authorsaffiliations{\rule{0pt}{2.1em}Peking University HSBC Business School}
+\course{FIN 535: Mergers and Acquisitions, Final Project Proposal\\
+  Topic 2 (Technological and Political Shock-Driven Acquisitions)}
+\professor{Professor Seungjoon Oh}
+\duedate{December 28, 2026}
+\newcommand{\RMB}[1]{\mbox{RMB~#1}}
+
+\begin{document}
+\maketitle
+
+For Topic 2, we evaluate a hypothetical acquisition of 100\% of Giantec.
+Would buying Giantec help GigaDevice win orders that a partnership could not?
+We favor joint testing first.
+
+DDR5 moved power regulation onto memory modules \parencite{kingston}.
+\textcite{pmic} offers power chips.
+Giantec supplies module makers with DDR5 serial presence detect chips developed with Montage \parencite[12]{giantecH1}.
+Could these ties help a power chip qualify before a design deadline?
+
+\section{What Would Justify a 20\% Premium?}
+
+A 20\% premium to the December 15, 2026 close of \RMB{81} \parencite{price} implies \RMB{97.20} per share, or \RMB{15.52} billion for 159.65 million shares \parencite[12]{vesting}.
+We assume \RMB{48.60} in cash plus 0.219592 GigaDevice shares per Giantec share at a fixed issue price of \RMB{221.32}.
+
+The premium is \RMB{2.59} billion, but the buyer needs \RMB{5.79} billion in net synergies to break even at our base valuations (Table~\ref{tab:values}).
+Even with \RMB{1.49} billion in the stretch case, Giantec must be worth at least \RMB{72.28} per share if GigaDevice stays at \RMB{150.39}.
+
+% Fixed exchange ratio, 50% cash. Figures are calculated before rounding.
+\begin{table}[!ht]
+\caption{Value to Each Side at a Fixed Exchange Ratio}
+\label{tab:values}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Scenario & GigaDevice & Giantec & Buyer NPV & Seller value \\
+\midrule
+Costs only, base     & 150.39 & 45.37 & −5.58 & 79.88 \\
+Stretch, base        & 150.39 & 45.37 & −4.09 & 80.35 \\
+Stretch, high target & 150.39 & 79.67 &  1.12 & 81.98 \\
+Stretch, both high   & 217.03 & 79.67 & −1.10 & 95.91 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\noindent\textit{Note.} All values are in RMB per share except buyer net present value (billions).
+The stretch case assumes acquisition-only orders equal to 25\% of global companion chip sales \parencite[129]{montage} at a 30\% cash margin.
+Seller proceeds reflect dilution.
+\end{table}
+
+\clearpage
+\section{Proposed Final Report Outline}
+
+\subsection{Industry and Target Selection}
+Map the DDR5 supply chain and compare rival offerings from Renesas and Montage.
+Assess how credit conditions affect timing.
+Compare the firms’ customers, growth, and margins.
+Weigh a horizontal merger against joint testing, a minority stake, and internal development.
+
+\subsection{Standalone and Combined Valuation}
+Value both firms by five-year DCF plus terminal value. Add investments and net synergies separately. Check peers, the Silead and ISSI parent deals and 20–120-day VWAPs. Test how a shared upturn raises the cost of issuing shares.
+
+\subsection{Six-Week Customer Test}
+In weeks 1–2, check exclusivity, consent and data rights. In weeks 3–4, compare approval dates for one chip at one customer, including closing delays. In weeks 5–6, separate earlier receipts from new sales and deduct lost margins, retention and integration costs.
+
+\subsection{Deal Structure and Financing}
+Review Shanghai Tianhao’s 21.02\% stake \parencite[4]{giantecQ3}, governance, rival bids and approvals.
+A six-month reserve limits the internally funded share to 39.69\% \parencite[11--12]{gigadeviceQ3}.
+The stretch case with a higher Giantec value needs at least 46.63\% cash to deliver \RMB{81}.
+Test borrowing of \RMB{1.08} billion at that limit or \RMB{1.60} billion at 50\%.
+
+\subsection{Board Decision and Integration}
+Require committed funds, positive buyer NPV and at least \RMB{81} for sellers.
+Retain engineers and track incremental orders for 100 days.
+
+\printbibliography[title={References}]
+\end{document}
