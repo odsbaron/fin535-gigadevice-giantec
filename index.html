@@ -567,6 +567,29 @@ section#slide15 .ruling>strong{transform-origin:0 50%}
  .stage,.stage *,.context,.readout,.closing,.milestones,.citationList,.signal,.measure{animation:none!important;transition:none!important}
 }
 
+button.speaker.icon{display:inline-flex;align-items:center;justify-content:center;position:relative;color:#a6bddb;border-radius:8px}
+.speaker b{font:600 18px/1.3 Arial,sans-serif;white-space:nowrap}
+.speaker [data-waves],.speaker[aria-pressed=true] [data-cross]{display:none}
+.speaker[aria-pressed=true] [data-waves]{display:block}
+.speaker.icon[aria-pressed=true]{color:#58ffe4;background:#153c48}
+.speaker.icon[data-status=error]{color:#ffc478}
+.speaker.icon[data-status=paused]{color:#ffc478}
+.speaker.icon[data-status=playing] [data-waves]{animation:speaking 1.1s ease-in-out infinite alternate}
+@keyframes speaking{from{opacity:.46}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.speaker.icon[data-status=playing] [data-waves]{animation:none}}
+@media screen and (min-width:851px),screen and (orientation:landscape){
+ .intro .tools button.speaker{padding:7px 12px;gap:9px;border:1px solid #64efdc88;color:#6effe1;background:#123a4e99}
+ .intro .tools button.speaker:hover{background:#144965}
+ .intro .tools button.speaker svg{width:22px;height:22px}
+}
+@media screen and (max-width:850px) and (orientation:portrait){
+ .speaker b{display:none}
+ .intro .tools button.speaker.icon{color:#59ffdf;background:#10374f}
+}
+@media screen and (max-width:359px) and (orientation:portrait){
+ main section.active footer button.icon,main section.active footer button.arr{width:33px;min-width:30px}
+ .active footer .num{min-width:62px}
+}
 @media screen{
  .intro footer .ref{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
  .offlineState{display:inline-flex;align-items:center;gap:.56em;white-space:pre;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0;color:#bcd1ed;font-variant-numeric:tabular-nums}
@@ -602,7 +625,8 @@ const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 const endBy=j=>clock(slides.slice(0,j+1).reduce((a,b)=>a+b.sec,0))
 const accents=['#54f4e5','#40e3ff','#b5a0ff','#56f3cd','#ffa9da','#7fc9ff','#57f2e9','#bfadff']
 const topLine=s=>'<div class="kicker"><span class="sectionName"><i></i>'+two(s.ci)+' &nbsp; / &nbsp; '+s.part.toUpperCase()+'</span><span class="firma">GigaDevice <b>+</b> Giantec</span></div>'
-const footer=(s,i)=>'<footer><span>FIN 535 &nbsp; / &nbsp; GROUP3</span><span class="ref">'+s.ref+'</span><div class="tools">'+tool('index','Slide index (G)')+tool('notes','Speaker notes (N)')+tool('full','Fullscreen (F)')+'</div><button class="arr" aria-label="Previous" data-act="prev" '+(i?'':'disabled')+'>‹</button><span class="num">'+two(s.no)+' / 30</span><button class="arr" aria-label="Next" data-act="next" '+(i===29?'disabled':'')+'>›</button></footer>'
+const voiceTool=i=>'<button class="speaker icon" type="button" data-act="voice" aria-keyshortcuts="V" aria-label="Play narration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path data-cross d="m16 10 5 5m0-5-5 5"/><path data-waves d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>'+(i?'':'<b>Play narration</b>')+'</button>'
+const footer=(s,i)=>'<footer><span>FIN 535 &nbsp; / &nbsp; GROUP3</span><span class="ref">'+s.ref+'</span><div class="tools">'+voiceTool(i)+tool('index','Slide index (G)')+tool('notes','Speaker notes (N)')+tool('full','Fullscreen (F)')+'</div><button class="arr" aria-label="Previous" data-act="prev" '+(i?'':'disabled')+'>‹</button><span class="num">'+two(s.no)+' / 30</span><button class="arr" aria-label="Next" data-act="next" '+(i===29?'disabled':'')+'>›</button></footer>'
 main.innerHTML=slides.map((s,i)=>'<section class="'+s.cls+' chapter'+s.ci+'" aria-label="Slide '+s.no+' of 30" id="'+s.layout+'" style="--accent:'+accents[s.ci-1]+';--progress:'+(s.no/30*100)+'%">'+(i?topLine(s):'')+(!s.cls?'<h2>'+(s.headline||s.title)+'</h2>':'')+s.body+footer(s,i)+'</section>').join('')
 const reading=matchMedia('(max-width:850px) and (orientation:portrait)')
 let idx=0
@@ -871,6 +895,174 @@ function calc(){
 q('.lab').oninput=calc;q('.lab').onchange=calc;q('#reset').onclick=()=>{q('#val').selectedIndex=q('#syn').selectedIndex=0;q('#mix').value=50;calc()}
 onresize=fit;onhashchange=()=>go((parseInt(location.hash.slice(1))||1)-1);fit();onhashchange();calc()
 </script>
+<script id="narrationData" type="application/json">{"clips":{"01":{"bytes":32301,"src":"assets/voice-01.1b8c9ba15b.mp3","hash":"1b8c9ba15bc24ee30034c6b30eb32a608fa33fb303728668bb8d4acf4edad80a"},"02":{"bytes":111597,"src":"assets/voice-02.643825bfee.mp3","hash":"643825bfee1d14f9cb9d7c24a9a14e7cde2e6f8f6eed7fa0c96f5642fdda0116"},"03-film":{"bytes":96621,"src":"assets/voice-03-film.729d398242.mp3","hash":"729d398242408e6d98f42ba48531df6046841775bfa98b44dddd1bf1c0f0950b"},"03":{"bytes":58029,"src":"assets/voice-03.6da93130b4.mp3","hash":"6da93130b4746f8130cd3ae8c13756fc46d1c541a8fae4b4a6b22ba438c4da7d"},"04":{"bytes":49197,"src":"assets/voice-04.729931d4d6.mp3","hash":"729931d4d64bfd151aa634cc60a04d554f66620268f1645d930fd96bdc2be01f"},"05":{"bytes":96621,"src":"assets/voice-05.4a0ffa28dd.mp3","hash":"4a0ffa28dd53f22342b2b604290ed66e4b30d469a9f45e1b312d94545573b48f"},"06":{"bytes":51693,"src":"assets/voice-06.6d84fbcc54.mp3","hash":"6d84fbcc543d43081c3b654cbd4238a39a588ec2fc59a86d65fa42a601ed98c3"},"07":{"bytes":48813,"src":"assets/voice-07.040b8a5b1c.mp3","hash":"040b8a5b1cb77b7e13b0b3943305a132194cc77451e27608c365a7af68ec6d4c"},"08-film":{"bytes":80685,"src":"assets/voice-08-film.66bc07989b.mp3","hash":"66bc07989b5b5aa349aadf97d551979b2e60df4e9ec501359bff99dc4845a3eb"},"08":{"bytes":40749,"src":"assets/voice-08.7d3f736b8d.mp3","hash":"7d3f736b8d764df42e42c127da3a54fbf5d2a2caeee99a265d272983874d6fe9"},"09":{"bytes":131949,"src":"assets/voice-09.61085fc957.mp3","hash":"61085fc957be608891ad4e0b6cbfe62b8c11fbd277a789935de2b522037a077c"},"10":{"bytes":125037,"src":"assets/voice-10.62985c35bf.mp3","hash":"62985c35bf9cb08156678cacc70d70620e6e13d4f337c66f9da4e85322fea1db"},"11":{"bytes":117165,"src":"assets/voice-11.8099b80c47.mp3","hash":"8099b80c470cf65d20858599b313eddf5cf791a80af45ad0d248192bb06f9fca"},"12":{"bytes":111981,"src":"assets/voice-12.1a9574795e.mp3","hash":"1a9574795e01325ba8a5b00ba5e6e168c66ce8d20b3b24fe6534566f9e480a89"},"13":{"bytes":131949,"src":"assets/voice-13.c6e997a731.mp3","hash":"c6e997a731fe50973b009fef111d0fbb715555482daf2a909b98dcf53ff8a154"},"14":{"bytes":135981,"src":"assets/voice-14.687e019043.mp3","hash":"687e019043a98d66fc85575231afaa946a008e52a417af46bd0807d6b242dd91"},"15-film":{"bytes":88749,"src":"assets/voice-15-film.6abe563d69.mp3","hash":"6abe563d692c3b730b293104c805fd830e8083182440fa5770a008a9846c1811"},"15":{"bytes":43437,"src":"assets/voice-15.b08af0e9b8.mp3","hash":"b08af0e9b8c2658a117c4f7793f4e693c4a39314b8cfb0c8d9e303f980f6c8cb"},"16-film":{"bytes":88749,"src":"assets/voice-16-film.6e0ff2eb85.mp3","hash":"6e0ff2eb8512f2643c44a2b5524e53b4c2fa280b0b440a83b19475f9f034d535"},"16":{"bytes":35181,"src":"assets/voice-16.f6f5154a41.mp3","hash":"f6f5154a4137672d9b15d05e6c7178e942a2bfe19a396076fc97ed94ecbc6d78"},"17-film":{"bytes":96621,"src":"assets/voice-17-film.3c1fb963ba.mp3","hash":"3c1fb963ba43959d3d132a102a1ec53cbcab2fe7851978a02bd66a9cd9c37e91"},"17":{"bytes":98541,"src":"assets/voice-17.eeff53555b.mp3","hash":"eeff53555b3815af6a31c96fb0457120857def0a20a7eefa1462474f1a5d6113"},"18":{"bytes":46701,"src":"assets/voice-18.53d20b4c3f.mp3","hash":"53d20b4c3fb24a3bf4ef38d2e753d30f4752645824ba4056c20d77a7881ff678"},"19":{"bytes":108909,"src":"assets/voice-19.95768cd7b4.mp3","hash":"95768cd7b496e4cbb696b8177b472e6ee55b703cc7b52993447b80bb93eae82d"},"20-film":{"bytes":96621,"src":"assets/voice-20-film.42146c111b.mp3","hash":"42146c111b750f30cf65d2e130659efe6f4d81cbd518f8933c5bbcb668c3826f"},"20":{"bytes":53805,"src":"assets/voice-20.1d7aceaacc.mp3","hash":"1d7aceaacc2f4d82d814268c6aa82de67b91986811ba096e0ea0e6d866fbe912"},"21":{"bytes":74157,"src":"assets/voice-21.840f4ae910.mp3","hash":"840f4ae910bac0ab61688b65d7061b1452c243cdfd677bb1d12a99e026845043"},"22":{"bytes":126381,"src":"assets/voice-22.db863cf66a.mp3","hash":"db863cf66a3f49c21305f19fdfaa57cce41c99e5dfcb197afa2321bbe417924a"},"23":{"bytes":128301,"src":"assets/voice-23.70ad16b56d.mp3","hash":"70ad16b56dc677b8ed8df30f817685a832e078b94901b2f3ac89c77afc583f7d"},"24":{"bytes":129261,"src":"assets/voice-24.656f334270.mp3","hash":"656f3342701404563ad9425d21efe7201ea90f6085c4789aac637982bab17799"},"25":{"bytes":129453,"src":"assets/voice-25.986b875241.mp3","hash":"986b875241548c56144497ef166c0541cdc8aa246ea5fc3b90c89065b9385b64"},"26":{"bytes":125037,"src":"assets/voice-26.6999dbb852.mp3","hash":"6999dbb8528dce9b18ab7768247e607da5e23b225ae907738fdcb9c5004d9b00"},"27":{"bytes":124653,"src":"assets/voice-27.d5694bcc3c.mp3","hash":"d5694bcc3c8ba0a6726946b459b711556b984640e2f7ad9b41c434d254a301af"},"28":{"bytes":107565,"src":"assets/voice-28.d546fb9053.mp3","hash":"d546fb90537e5eb664b8739af35d5566fea4df3c604b963bd322e31a140ceb45"},"29":{"bytes":122541,"src":"assets/voice-29.38972d3a14.mp3","hash":"38972d3a141db95aa027c0116d5c7168f853f48f401ac25499d66cf6058e15ea"},"30":{"bytes":37485,"src":"assets/voice-30.905e95c3ad.mp3","hash":"905e95c3ad3dd037830f1543a71129e88a8c97e53fcd6ee1c71ddc4c04a4f517"}},"credit":"AI narration · South London English"}</script>
+
+<script>
+const narration=(()=>{
+ const {clips,credit}=JSON.parse(document.getElementById('narrationData').textContent)
+ const controls=[...document.querySelectorAll('[data-act=voice]')]
+ const files=Object.entries(clips),ready=new Map(),jobs=new Map(),stored=new Set()
+ const local=!!document.getElementById('narrationFiles'),cacheName="fin535-gigadevice-giantec-narration-v1"
+ const key=(page,film=false)=>String(page).padStart(2,'0')+(film?'-film':'')
+ let ctx,source,token=0,active=false,paused=false,pending=false,failed=false,phase='',cache
+ const decoded=new Map()
+ let armed=true,disposed=false
+ const nextKeys=()=>[key(idx+1,true),key(idx+1),key(idx+2,true),key(idx+2)].filter(id=>clips[id])
+ function decode(id,data){
+  if(decoded.has(id))return decoded.get(id)
+  const buffer=ctx.decodeAudioData(data.slice(0))
+  decoded.set(id,buffer)
+  buffer.catch(()=>decoded.delete(id))
+  return buffer
+ }
+ function prepare(){
+  const ids=nextKeys()
+  for(const id of decoded.keys())if(!ids.includes(id))decoded.delete(id)
+  for(const id of ids){
+   if(local&&!ctx)continue
+   if(decoded.has(id))continue
+   load(id,'high').then(data=>{
+    if(ctx&&active&&nextKeys().includes(id))decode(id,data).catch(()=>{})
+   }).catch(()=>{})
+  }
+ }
+ function auto(){
+  if(!armed||active||document.hidden||dlg.open)return
+  if(navigator.userActivation?.isActive||navigator.getAutoplayPolicy?.('audiocontext')==='allowed')toggle()
+ }
+ function quiet(){armed=false;active=false;failed=false;stop()}
+ const signal=()=>window.dispatchEvent(new Event('narrationcache'))
+ function ui(){
+  for(const btn of controls){
+   const label=failed?'Retry narration':!active?(armed?'Play narration':'Voice off'):pending?'Loading voice':paused?'Resume voice':'Voice on'
+   btn.title=(failed?'Audio unavailable. Try again':!active?'Play narration':paused?'Resume narration':'Turn off narration')+' (V) · '+credit+' · K pauses · R replays'
+   btn.setAttribute('aria-label',btn.title)
+   btn.setAttribute('aria-pressed',String(active))
+   btn.dataset.status=failed?'error':paused?'paused':pending?'pending':source?'playing':active?'on':'off'
+   const span=btn.querySelector('b')
+   if(span)span.textContent=label
+  }
+ }
+ function stop(){
+  token++
+  if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
+  pending=false;paused=false;phase='';ui()
+ }
+ function sync(){
+  if(!ctx||!active)return
+  if(paused||document.hidden){ctx.suspend().catch(()=>{});return}
+  ctx.resume().catch(()=>{failed=true;active=false;stop()})
+ }
+ function toggle(){
+  armed=false
+  if(active&&!paused&&!failed){active=false;failed=false;stop();return false}
+  try{ctx??=new (window.AudioContext||window.webkitAudioContext)()}
+  catch{active=false;failed=true;stop();return false}
+  const restart=!active||failed
+  active=true;failed=false;paused=false;sync();ui()
+  return restart
+ }
+ function hold(v){if(!active)return;paused=v;sync();ui()}
+ function raw(id){
+  const obj=document.getElementById('voice-'+id)
+  if(!obj)throw Error('No recording')
+  const body=atob(obj.textContent),bytes=new Uint8Array(body.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=body.charCodeAt(i)
+  return bytes.buffer
+ }
+ async function check(buf,x){
+  if(buf.byteLength!==x.bytes)return false
+  if(!crypto?.subtle)return true
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',buf))
+  return Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===x.hash
+ }
+ async function load(id,priority){
+  if(disposed)throw Error('Page closed')
+  if(local)return raw(id)
+  const x=clips[id]
+  if(!x)throw Error('No recording')
+  if(ready.has(id))return ready.get(id)
+  if(jobs.has(id))return jobs.get(id)
+  const task=(async()=>{
+   let data
+   try{
+    cache??=await caches.open(cacheName)
+    const hit=await cache.match(x.src)
+    if(hit){
+     const bytes=await hit.arrayBuffer()
+     if(await check(bytes,x)){data=bytes;stored.add(id)}
+     else await cache.delete(x.src)
+    }
+   }catch{}
+   if(!data){
+    if(disposed)throw Error("Page closed")
+    const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),30000)
+    try{
+     const res=await fetch(x.src,{priority,signal:abort.signal})
+     if(res.status!==200)throw Error('No recording')
+     data=await res.arrayBuffer()
+     if(!await check(data,x))throw Error('Invalid recording')
+    }finally{clearTimeout(timeout)}
+    if(cache)try{await cache.put(x.src,new Response(data,{headers:{'Content-Type':'audio/mpeg'}}));stored.add(id)}catch{}
+   }
+   ready.set(id,data);signal();return data
+  })()
+  jobs.set(id,task)
+  try{return await task}finally{jobs.delete(id)}
+ }
+ async function begin(film=false){
+  stop()
+  prepare()
+  if(!active||dlg.open)return
+  const id=key(idx+1,film),entry=clips[id],ticket=token
+  if(!entry)return
+  phase=id;pending=true;failed=false;sync();ui()
+  try{
+   let buffer=decoded.get(id)
+   if(!buffer){
+    const bytes=await load(id,'high')
+    if(ticket!==token)return
+    buffer=decode(id,bytes)
+   }
+   buffer=await buffer
+   if(ticket!==token)return
+   const node=ctx.createBufferSource()
+   node.buffer=buffer;node.connect(ctx.destination)
+   node.onended=()=>{if(ticket===token){node.disconnect();source=null;ui()}}
+   source=node;pending=false
+   const movie=film?document.querySelector('section.active .motion video'):null
+   const offset=movie?.currentTime||0
+   node.start(0,Math.min(offset,Math.max(0,buffer.duration-.02)));ui()
+  }catch{if(ticket===token){pending=false;failed=true;ui()}}
+ }
+ let warming=false,again=0
+ async function warm(){
+  if(local||warming||disposed)return
+  warming=true;clearTimeout(again)
+  const todo=new Set(files.map(([k])=>k).filter(k=>!ready.has(k)))
+  async function worker(){while(todo.size&&!disposed){
+   const id=[...todo].sort((a,b)=>(parseInt(a)-idx+29)%30-(parseInt(b)-idx+29)%30||b.localeCompare(a))[0]
+   todo.delete(id)
+   try{await load(id,'low')}catch{}
+  }
+  }
+  await Promise.all([worker(),worker()])
+  warming=false
+  if(!disposed&&navigator.onLine&&ready.size<files.length)again=setTimeout(warm,12000)
+ }
+ if(!local){
+  addEventListener('load',()=>setTimeout(warm,170),{once:true})
+  addEventListener('online',warm)
+ }
+ document.addEventListener('visibilitychange',sync)
+ addEventListener('pagehide',()=>{disposed=true;stop();clearTimeout(again)})
+ addEventListener('pageshow',e=>{if(e.persisted){disposed=false;warm()}})
+ addEventListener('beforeprint',stop)
+ ui()
+ return {toggle,stop,begin,hold,auto,quiet,get active(){return active},get paused(){return paused},get saved(){return stored.size===files.length},get count(){return ready.size},get total(){return files.length},get phase(){return phase}}
+})()
+
+</script>
 <script id="clipInfo" type="application/json">[{"id":"qualification","page":3,"label":"Chip testing","title":"How two chips work together","length":12,"beats":[[0,"Configure"],[3.35,"Supply power"],[6.55,"Test both"],[9.15,"Customer decision"]],"cue":"Show what each chip does. The customer must approve both.","desc":"One chip stores the memory settings. Another controls the voltage. The customer tests each chip separately.","hash":"01d8622199e73839c61cbd4e3b0ef080a84a1b391f107d713914318a4e3034e5","src":"assets/qualification.01d8622199.mp4","bytes":3602004},{"id":"premium","page":8,"label":"Offer price","title":"Is RMB 97.20 a good offer?","length":10,"beats":[[0,"120 sessions"],[3,"Closing price"],[6.25,"60-day average"]],"cue":"Compare the last closing price with the 60-day average.","desc":"RMB 97.20 is 20% above the last close of RMB 81.00 but 13.83% below the 60-day average of RMB 112.81.","hash":"a7ecbf73d2ba9e06de29d20e70d46370bc8f1267cdf51fc01a0828a390f16c97","src":"assets/premium.a7ecbf73d2.mp4","bytes":1005154},{"id":"breakeven","page":15,"label":"Break-even point","title":"How much extra value do we need?","length":11,"beats":[[0,"Cash"],[2.4,"Shares"],[5.2,"Target equity"],[8,"Break-even"]],"cue":"Explain why we value the new shares at RMB 150.39 each.","desc":"The buyer pays RMB 7.76bn in cash and issues shares worth RMB 5.27bn. Giantec alone is worth RMB 7.24bn in our model. The deal must add RMB 5.79bn to break even.","hash":"ac68e1cad18e73ba025e5374caeaab4f863f7c6980e07e332f1c588993a4f1dc","src":"assets/breakeven.ac68e1cad1.mp4","bytes":933186},{"id":"timing","page":16,"label":"Earlier payments","title":"What is one year worth?","length":11,"beats":[[0,"Partnership"],[2.6,"Move forward"],[5.35,"Cancel overlaps"],[8,"Discount"]],"cue":"Point out the four years when the payments match.","desc":"Buying brings the payments forward one year. At a 10% discount rate, receiving the money sooner is worth RMB 34.32m today.","hash":"1a6179e374bda11745c4bd9cca06789c1acba98accdff048827361246db720c9","src":"assets/timing.1a6179e374.mp4","bytes":1126534},{"id":"net-synergy","page":17,"label":"Extra value","title":"What does buying add?","length":12,"beats":[[0,"Order cash"],[2.8,"Partnership"],[5.1,"Savings"],[7.2,"Costs"],[9.4,"Net value"]],"cue":"Subtract what the partnership could earn before counting new business.","desc":"Buying adds RMB 220.5m from orders above what a partnership could earn. Add RMB 23.5m in savings and subtract RMB 71.3m in costs. The deal adds RMB 172.7m.","hash":"91395fe5975a24e0169d4ecfd8d19f2e3d77a201a6f36cfd2cc9c232ee6bc3f3","src":"assets/net-synergy.91395fe597.mp4","bytes":1301616},{"id":"exchange","page":20,"label":"Seller payment","title":"What would sellers get?","length":12,"beats":[[0,"Fixed terms"],[3,"Revalue shares"],[6.15,"Seller proceeds"],[9.1,"Seller floor"]],"cue":"Keep the share count fixed and change the share price.","desc":"At RMB 221.32 per buyer share, the offer is worth RMB 97.20. At our estimate of RMB 142.46 after the deal, sellers get RMB 79.88. That is RMB 1.12 below their assumed minimum.","hash":"1ffcefd86c24e00f198cf3a6c16f53dd649e959a4f10383ea7a64b6f3bd6b12c","src":"assets/exchange.1ffcefd86c.mp4","bytes":1183388}]</script>
 <script>
 ;(()=>{
@@ -881,7 +1073,7 @@ let live=null,leaving=null
 // Only the current and next movies are decoded. Compressed files stay available for replays.
 const clips=new Map(),failures=new Map()
 const mediaCacheName='fin535-gigadevice-giantec-media-v1'
-const shellCacheName='fin535-gigadevice-giantec-shell-19878930cd8010'
+const shellCacheName='fin535-gigadevice-giantec-shell-01c25d6e87e851'
 let current=idx+1,pending=null,job=null,backoff=0,store=null,generation=0
 let shellReady=false,hydrated=false,running=false,loaded=document.readyState==='complete'
 const indicators=[q('.intro footer .ref'),dlg.querySelector('header')].map((el,i)=>{
@@ -895,17 +1087,18 @@ const indicators=[q('.intro footer .ref'),dlg.querySelector('header')].map((el,i
 function status(){
  const total=items.length,count=clips.size
  const persistent=Array.from(clips.values()).filter(s=>s.saved).length
- const ready=persistent===total&&shellReady
+ const ready=persistent===total&&shellReady&&narration.saved
  const state=ready?'ready':count===total?'session':!navigator.onLine?'offline':'saving'
  const label={ready:'Offline ready',session:'In memory',offline:'Offline',saving:'Caching videos'}[state]
  for(const el of indicators){
   el.dataset.state=state
-  el.textContent=label+'  '+count+'/'+total
-  el.title=ready?'Slides and all videos saved in this browser.':
+  el.textContent=count===total&&!narration.saved?(narration.count<narration.total?'Voice  '+narration.count+'/'+narration.total:'In memory  6/6'):label+'  '+count+'/'+total
+  el.title=ready?'Slides, six videos and narration saved in this browser.':
    count===total?'All videos are ready for this tab. Keep it open.':
    'Keep this tab open. Unavailable clips play as live animations.'
  }
 }
+addEventListener('narrationcache',status)
 function unload(video){
  if(!video)return
  video.pause()
@@ -1097,7 +1290,7 @@ function dismiss(fade=false){
  item.box.classList.remove('inView')
  item.under.forEach(el=>el.inert=false)
  if(!fade){dispose(item);return}
- chartBuild.start()
+ chartBuild.start();narration.begin()
  leaving=item
  item.release=setTimeout(()=>dispose(item),250)
 }
@@ -1106,8 +1299,8 @@ function enter(){
  dismiss()
  const n=idx+1,c=films.get(n)
  prepare(n)
- if(!c||dlg.open){if(!dlg.open)chartBuild.start();return}
- chartBuild.waitForFilm()
+ if(!c||dlg.open){if(!dlg.open){chartBuild.start();narration.begin()}return}
+ chartBuild.waitForFilm();narration.begin(true)
  const page=main.children[idx],box=document.createElement('div')
  box.className='motion inView'
  box.setAttribute('role','img')
@@ -1166,7 +1359,7 @@ function enter(){
   try{
    item.paint=makeScene(canvas,items,c.i,scale)
    item.paint(item.t)
-  }catch{dismiss();chartBuild.start();return}
+  }catch{dismiss();chartBuild.start();narration.begin();return}
   box.dataset.source='scene'
   description.before(canvas)
   play()
@@ -1455,17 +1648,25 @@ draw.push(netFilm,exchangeFilm)
   ctx.restore()
  }
 }
+function voiceToggle(){
+ const wasPaused=narration.paused
+ if(narration.toggle())enter()
+ else if(wasPaused&&live?.hold&&narration.active){live.hold=false;live.play()}
+}
 const change=go
 go=function(i){
  const previous=idx
  change(i)
- if(idx!==previous)enter()
+ if(idx!==previous){narration.auto();enter()}
 }
 const action=act
 act=function(k){
- if(k==='notes'||k==='index'){chartBuild.finish();dismiss()}
+ if(k==='voice'){voiceToggle();document.activeElement?.blur();return}
+ if(k==='notes'||k==='index'){narration.stop();chartBuild.finish();dismiss()}
  action(k)
  if(k==='index'){
+  const hint=dlg.querySelector('small')
+  if(hint)hint.append(' · V  Voice · M  Mute · K  Pause · R  Replay')
   dlg.querySelectorAll('button.jump').forEach((b,i)=>{
    const c=films.get(i+1)
    if(c){const t=document.createElement('span');t.className='filmSign';t.textContent=clock(c.length);b.appendChild(t)}
@@ -1484,9 +1685,19 @@ act=function(k){
 window.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||dlg.open||e.target.matches('input,select,textarea'))return
  const k=e.key.toLowerCase()
+ if(k==='m'){
+  e.preventDefault();e.stopImmediatePropagation()
+  if(!e.repeat)narration.quiet()
+  return
+ }
+ if(k==='v'||(k==='k'&&!live&&narration.active)){
+  e.preventDefault();e.stopImmediatePropagation()
+  if(!e.repeat){if(k==='v')voiceToggle();else narration.hold(!narration.paused)}
+  return
+ }
  if(k==='a'||(k==='r'&&!films.has(idx+1))){
   e.preventDefault();e.stopImmediatePropagation()
-  if(!e.repeat){dismiss();chartBuild.start()}
+  if(!e.repeat){dismiss();chartBuild.start();narration.begin()}
   return
  }
  if(k==='escape'&&!live){chartBuild.finish();return}
@@ -1498,8 +1709,8 @@ window.addEventListener('keydown',e=>{
  if(!live||!['escape',' ','k'].includes(k)||e.target.matches('button,a'))return
  e.preventDefault();e.stopImmediatePropagation()
  if(e.repeat)return
- if(k==='escape'){dismiss();chartBuild.start();return}
- live.hold=!live.hold
+ if(k==='escape'){dismiss();chartBuild.start();narration.begin();return}
+ live.hold=!live.hold;narration.hold(live.hold)
  if(live.hold){live.pause();live.box.classList.add('isPaused')}
  else live.play()
 },true)
@@ -1514,7 +1725,7 @@ window.addEventListener('pagehide',()=>{
 })
 window.addEventListener('pageshow',e=>{if(e.persisted){bootstrap();enter()}})
 window.addEventListener('beforeprint',()=>dismiss())
-enter()
+narration.auto();enter()
 })()
 ;(()=>{
 const pages=Array.from(main.children)

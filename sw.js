@@ -1,6 +1,6 @@
 // Scope is limited to this project. The page itself queues, verifies and caches MP4s.
 const root=self.registration.scope
-const release='19878930cd8010'
+const release='01c25d6e87e851'
 const prefix='fin535-gigadevice-giantec-shell-'
 const shell=prefix+release
 const cover=new URL('assets/cover.efa0989481.webp',root).href
@@ -21,7 +21,7 @@ async function copy(cache,url,digest){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
- await Promise.all([copy(cache,root,'fcf896067acb801bdc6fe2279ef872ab4532dd27c12749982c0bc07aaa5e2764'),copy(cache,cover,'efa098948177f46904d733ad886e74faffcce73bd9ed874654eda62ee3395193')])
+ await Promise.all([copy(cache,root,'6d665251c54e85776cb216df8c67db9eb4f3c8f65e3a5ec3dd67ae85dce3fb56'),copy(cache,cover,'efa098948177f46904d733ad886e74faffcce73bd9ed874654eda62ee3395193')])
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
