@@ -423,6 +423,22 @@ section:not(.intro):after{height:183px;top:-65px;right:-50px}
 }
 @media (prefers-reduced-motion:reduce){.motion{transition:none}}
 @media print{.modelLink,.caseList,.motion{display:none!important}}
+@media screen{
+ .intro footer .ref{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .offlineState{display:inline-flex;align-items:center;gap:.56em;white-space:pre;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0;color:#bcd1ed;font-variant-numeric:tabular-nums}
+ .offlineState:before{content:'';width:.48em;height:.48em;border-radius:50%;background:currentColor}
+ .offlineState[data-state=ready]{color:#60f2d2}
+ .offlineState[data-state=offline]{color:#ffcc88}
+ dialog:not(.index) .offlineState{display:none}
+ dialog.index .offlineState{margin-left:auto}
+}
+@media screen and (max-width:850px) and (orientation:portrait){
+ .intro footer .ref{flex-wrap:wrap;gap:3px 8px}
+ .intro footer .offlineState,dialog.index .offlineState{display:inline-flex;font-size:12px}
+ dialog.index header{gap:6px;flex-wrap:wrap}
+}
+@media print{.offlineState{display:none!important}}
+
 </style>
 <main class="touch"></main><dialog><header><span></span><button aria-label="Close" onclick="dlg.close()">×</button></header><article></article></dialog>
 <script>
@@ -929,58 +945,209 @@ function calc(){
 q('.lab').oninput=calc;q('.lab').onchange=calc;q('#reset').onclick=()=>{q('#val').selectedIndex=q('#syn').selectedIndex=0;q('#mix').value=50;calc()}
 onresize=fit;onhashchange=()=>go((parseInt(location.hash.slice(1))||1)-1);fit();onhashchange();calc()
 </script>
-<script id="clipInfo" type="application/json">[{"id":"qualification","page":3,"label":"Chip qualification","title":"How two chips reach the same module","length":12,"beats":[[0,"Configure"],[3.35,"Supply power"],[6.55,"Test both"],[9.15,"Customer decision"]],"cue":"Start as you explain the two chips. Point out that the customer approves each part separately.","desc":"A schematic board receives a configuration chip and a power chip. Each requires separate validation. The customer decides whether the module qualifies.","src":"assets/qualification.abda4fc0c1.mp4","bytes":3721624},{"id":"premium","page":8,"label":"Price windows","title":"One offer, two comparisons","length":10,"beats":[[0,"120 sessions"],[3,"Closing price"],[6.25,"60-day VWAP"]],"cue":"Let the price series finish drawing. Contrast the final close with the 60-day volume-weighted average.","desc":"The same RMB 97.20 offer is 20% above the December 15 closing price of RMB 81.00 and 13.83% below the 60-day VWAP of RMB 112.81.","src":"assets/premium.a3dfdeb79f.mp4","bytes":1078388},{"id":"breakeven","page":15,"label":"Break-even value","title":"What must the deal earn?","length":11,"beats":[[0,"Cash"],[2.4,"Shares"],[5.2,"Target equity"],[8,"Break-even"]],"cue":"Point to the share block. Explain why we use the buyer’s standalone value at break-even.","desc":"At base valuations, the buyer pays RMB 7.76bn in cash and gives up RMB 5.27bn in shares. Subtract RMB 7.24bn of target equity. Required net synergy is RMB 5.79bn.","src":"assets/breakeven.9b19631713.mp4","bytes":1015522},{"id":"timing","page":16,"label":"Earlier orders","title":"What does a one-year lead buy?","length":11,"beats":[[0,"Partnership"],[2.6,"Move forward"],[5.35,"Cancel overlaps"],[8,"Discount"]],"cue":"Point to the four overlapping years. Only the first and last receipts affect the timing benefit.","desc":"Moving five annual RMB 100m receipts one year earlier leaves a positive RMB 100m in 2027 and a negative RMB 100m in 2032. At 10%, the present value of this change is RMB 34.32m.","src":"assets/timing.6b417422a7.mp4","bytes":1212432},{"id":"net-synergy","page":17,"label":"Net synergy","title":"How much cash does ownership add?","length":12,"beats":[[0,"Order cash"],[2.8,"Partnership"],[5.1,"Savings"],[7.2,"Costs"],[9.4,"Net value"]],"cue":"Pause after the partnership deduction if someone asks why only half the orders are treated as new.","desc":"In the mixed case, order cash of RMB 404.3m less RMB 183.8m available from partnership contributes RMB 220.5m. Add RMB 23.5m of savings and deduct RMB 71.3m of costs to reach RMB 172.7m.","src":"assets/net-synergy.1a96882880.mp4","bytes":1411338},{"id":"exchange","page":20,"label":"Share exchange","title":"What does a seller actually receive?","length":12,"beats":[[0,"Fixed terms"],[3,"Revalue shares"],[6.15,"Seller proceeds"],[9.1,"Seller floor"]],"cue":"Keep the exchange ratio fixed. Compare the RMB 97.20 quote with the RMB 79.88 modeled proceeds, then return to the buyer’s ceiling on the slide.","desc":"A target share receives RMB 48.60 plus approximately 0.219592 buyer shares. When the share value moves from the issue price of RMB 221.32 to a modeled RMB 142.46, proceeds fall to RMB 79.88. That is RMB 1.12 below the assumed floor.","src":"assets/exchange.8e8ac28456.mp4","bytes":1292396}]</script>
+<script id="clipInfo" type="application/json">[{"id":"qualification","page":3,"label":"Chip qualification","title":"How two chips reach the same module","length":12,"beats":[[0,"Configure"],[3.35,"Supply power"],[6.55,"Test both"],[9.15,"Customer decision"]],"cue":"Start as you explain the two chips. Point out that the customer approves each part separately.","desc":"A schematic board receives a configuration chip and a power chip. Each requires separate validation. The customer decides whether the module qualifies.","hash":"abda4fc0c1b4adc2b3d99bc461ad4e6270908e045c37d2369686d2e44ddb9b33","src":"assets/qualification.abda4fc0c1.mp4","bytes":3721624},{"id":"premium","page":8,"label":"Price windows","title":"One offer, two comparisons","length":10,"beats":[[0,"120 sessions"],[3,"Closing price"],[6.25,"60-day VWAP"]],"cue":"Let the price series finish drawing. Contrast the final close with the 60-day volume-weighted average.","desc":"The same RMB 97.20 offer is 20% above the December 15 closing price of RMB 81.00 and 13.83% below the 60-day VWAP of RMB 112.81.","hash":"a3dfdeb79f545cbae2c97cdc694bfdf840f3b4a8fadc27f5e328b5bd3a6235b2","src":"assets/premium.a3dfdeb79f.mp4","bytes":1078388},{"id":"breakeven","page":15,"label":"Break-even value","title":"What must the deal earn?","length":11,"beats":[[0,"Cash"],[2.4,"Shares"],[5.2,"Target equity"],[8,"Break-even"]],"cue":"Point to the share block. Explain why we use the buyer’s standalone value at break-even.","desc":"At base valuations, the buyer pays RMB 7.76bn in cash and gives up RMB 5.27bn in shares. Subtract RMB 7.24bn of target equity. Required net synergy is RMB 5.79bn.","hash":"9b1963171346a79fa413df0df2f0ba716ad521c95257b0dfe6993fced72c0c9f","src":"assets/breakeven.9b19631713.mp4","bytes":1015522},{"id":"timing","page":16,"label":"Earlier orders","title":"What does a one-year lead buy?","length":11,"beats":[[0,"Partnership"],[2.6,"Move forward"],[5.35,"Cancel overlaps"],[8,"Discount"]],"cue":"Point to the four overlapping years. Only the first and last receipts affect the timing benefit.","desc":"Moving five annual RMB 100m receipts one year earlier leaves a positive RMB 100m in 2027 and a negative RMB 100m in 2032. At 10%, the present value of this change is RMB 34.32m.","hash":"6b417422a73ff572500d6c99020afd03c7678c536cf2890d25fc594ebe69e86f","src":"assets/timing.6b417422a7.mp4","bytes":1212432},{"id":"net-synergy","page":17,"label":"Net synergy","title":"How much cash does ownership add?","length":12,"beats":[[0,"Order cash"],[2.8,"Partnership"],[5.1,"Savings"],[7.2,"Costs"],[9.4,"Net value"]],"cue":"Pause after the partnership deduction if someone asks why only half the orders are treated as new.","desc":"In the mixed case, order cash of RMB 404.3m less RMB 183.8m available from partnership contributes RMB 220.5m. Add RMB 23.5m of savings and deduct RMB 71.3m of costs to reach RMB 172.7m.","hash":"1a968828806bbe12df60afa3be38dd0788f0fca31fbd8b326debc123a8cb373f","src":"assets/net-synergy.1a96882880.mp4","bytes":1411338},{"id":"exchange","page":20,"label":"Share exchange","title":"What does a seller actually receive?","length":12,"beats":[[0,"Fixed terms"],[3,"Revalue shares"],[6.15,"Seller proceeds"],[9.1,"Seller floor"]],"cue":"Keep the exchange ratio fixed. Compare the RMB 97.20 quote with the RMB 79.88 modeled proceeds, then return to the buyer’s ceiling on the slide.","desc":"A target share receives RMB 48.60 plus approximately 0.219592 buyer shares. When the share value moves from the issue price of RMB 221.32 to a modeled RMB 142.46, proceeds fall to RMB 79.88. That is RMB 1.12 below the assumed floor.","hash":"8e8ac284569bb75d5e4f589caa39332f41c6e087f6e5a9585cacf41d724a4fc2","src":"assets/exchange.8e8ac28456.mp4","bytes":1292396}]</script>
 <script>
 ;(()=>{
 'use strict'
 const items=JSON.parse(document.getElementById('clipInfo').textContent)
 const films=new Map(items.map((item,i)=>[item.page,{...item,i}]))
 let live=null,leaving=null
-// Keep each compressed movie once. Only this slide and its successor need a decoder.
-const clips=new Map()
+// Only the current and next movies are decoded. Compressed files stay available for replays.
+const clips=new Map(),failures=new Map()
+const mediaCacheName='fin535-gigadevice-giantec-media-v1'
+const shellCacheName='fin535-gigadevice-giantec-shell-e39ac798b961eb'
+let current=idx+1,pending=null,job=null,backoff=0,store=null,generation=0
+let shellReady=false,hydrated=false,running=false,loaded=document.readyState==='complete'
+const indicators=[q('.intro footer .ref'),dlg.querySelector('header')].map((el,i)=>{
+ const node=document.createElement('span')
+ node.className='offlineState'
+ node.setAttribute('role','status')
+ if(i)el.insertBefore(node,el.lastElementChild)
+ else el.appendChild(node)
+ return node
+})
+function status(){
+ const total=items.length,count=clips.size
+ const persistent=Array.from(clips.values()).filter(s=>s.saved).length
+ const ready=persistent===total&&shellReady
+ const state=ready?'ready':count===total?'session':!navigator.onLine?'offline':'saving'
+ const label={ready:'Offline ready',session:'In memory',offline:'Offline',saving:'Caching videos'}[state]
+ for(const el of indicators){
+  el.dataset.state=state
+  el.textContent=label+'  '+count+'/'+total
+  el.title=ready?'Slides and all videos saved in this browser.':
+   count===total?'All videos are ready for this tab. Keep it open.':
+   'Keep this tab open. Unavailable clips play as live animations.'
+ }
+}
 function unload(video){
  if(!video)return
  video.pause()
  video.removeAttribute('src')
  video.load()
 }
-function prime(c){
- if(!c)return
- let slot=clips.get(c.page)
- if(!slot){
-  slot={controller:new AbortController()}
-  clips.set(c.page,slot)
-  fetch(c.src,{signal:slot.controller.signal,cache:'force-cache'}).then(res=>{
-   if(!res.ok)throw new Error('Clip unavailable')
-   return res.blob()
-  }).then(data=>{
-   if(clips.get(c.page)!==slot)return
-   if(data.size!==c.bytes)throw new Error('Incomplete clip')
-   slot.url=URL.createObjectURL(data)
-   slot.controller=null
-   prime(c)
-  }).catch(()=>{if(clips.get(c.page)===slot)clips.delete(c.page)})
+function upcoming(){return items.find(c=>c.page>current)}
+function decoders(){
+ const first=upcoming()?.page
+ for(const [n,slot] of clips){
+  if(n!==current&&n!==first){
+   if(slot.video){unload(slot.video);slot.video=null}
+  }else if(!slot.video){
+   const v=document.createElement('video')
+   slot.video=v
+   v.defaultMuted=true;v.muted=true;v.playsInline=true;v.preload='auto'
+   v.disablePictureInPicture=true;v.tabIndex=-1
+   v.setAttribute('aria-hidden','true')
+   v.src=slot.url
+   v.load()
+  }
+ }
+}
+function remember(c,data,saved){
+ if(clips.has(c.page))return
+ clips.set(c.page,{url:URL.createObjectURL(data),saved})
+ failures.delete(c.page)
+ decoders()
+ status()
+}
+async function valid(data,c){
+ if(data.size!==c.bytes)return false
+ if(!globalThis.crypto?.subtle)return true
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',await data.arrayBuffer()))
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')===c.hash
+}
+async function restore(run){
+ let cache
+ try{
+  cache=await caches.open(mediaCacheName)
+  if(run!==generation)return
+  store=cache
+  await Promise.all(items.map(async c=>{
+   try{
+    const response=await cache.match(c.src)
+    if(!response||run!==generation)return
+    const data=await response.blob()
+    if(!await valid(data,c)){await cache.delete(c.src);return}
+    if(run===generation)remember(c,data,true)
+   }catch{}
+  }))
+ }catch{}
+ if(run!==generation)return
+ hydrated=true
+ pump()
+}
+function cancelIdle(){
+ clearTimeout(backoff)
+ if(!pending)return
+ if(pending.idle)cancelIdleCallback(pending.id)
+ else clearTimeout(pending.id)
+ pending=null
+}
+function eligible(c){
+ return c&&!clips.has(c.page)&&(failures.get(c.page)?.time||0)<=Date.now()
+}
+async function download(c,urgent){
+ const task={controller:new AbortController(),saving:false,c}
+ const signal=task.controller.signal
+ job=task
+ const timer=setTimeout(()=>{task.timeout=true;task.controller.abort()},180000)
+ try{
+  const res=await fetch(c.src,{signal,priority:urgent?'high':'low',cache:failures.has(c.page)?'reload':'default'})
+  if(res.status!==200)throw new Error('Clip unavailable')
+  const blob=await res.blob()
+  if(!await valid(blob,c))throw new Error('Incomplete clip')
+  if(job!==task||signal.aborted)return
+  clearTimeout(timer)
+  task.saving=true
+  remember(c,blob,false)
+  if(store){
+   try{
+    await store.put(c.src,new Response(blob,{headers:{'Content-Type':'video/mp4','Content-Length':String(blob.size)}}))
+    if(job===task){clips.get(c.page).saved=true;status()}
+   }catch{} // Volatile storage is still enough for this presentation.
+  }
+ }catch{
+  if(job===task&&(!signal.aborted||task.timeout)){
+   const tries=1+(failures.get(c.page)?.tries||0)
+   failures.set(c.page,{tries,time:Date.now()+Math.min(60000,2000*2**(tries-1))})
+  }
+ }finally{
+  clearTimeout(timer)
+  if(job===task){job=null;pump()}
+ }
+}
+function pump(){
+ cancelIdle()
+ if(!running||!hydrated||!navigator.onLine)return
+ const first=upcoming()
+ if(job){
+  if(!job.saving&&eligible(first)&&first.page!==job.c.page)job.controller.abort()
   return
  }
- if(slot.url&&!slot.video){
-  const v=document.createElement('video')
-  slot.video=v
-  v.defaultMuted=true;v.muted=true;v.playsInline=true;v.preload='auto'
-  v.disablePictureInPicture=true;v.tabIndex=-1
-  v.setAttribute('aria-hidden','true')
-  v.src=slot.url
-  v.load()
+ if(eligible(first)){download(first,true);return}
+ if(!loaded||clips.size===items.length)return
+ const order=[...items.filter(c=>c.page>current),...items.filter(c=>c.page<=current)]
+ const c=order.find(eligible)
+ if(!c){
+  const retry=Math.min(...Array.from(failures.values(),f=>f.time))
+  if(Number.isFinite(retry))backoff=setTimeout(pump,Math.max(100,retry-Date.now()))
+  return
  }
+ const start=()=>{
+  pending=null
+  if(!running||job||!navigator.onLine)return
+  if(eligible(upcoming())||!eligible(c)){pump();return}
+  download(c,false)
+ }
+ pending='requestIdleCallback' in window?
+  {idle:true,id:requestIdleCallback(start,{timeout:1500})}:
+  {idle:false,id:setTimeout(start,160)}
 }
 function prepare(n){
- for(const [page,slot] of clips){
-  if(page===n||page===n+1)continue
-  if(slot.controller){slot.controller.abort();clips.delete(page)}
-  if(slot.video){unload(slot.video);slot.video=null}
- }
- // Fetch once on the preceding slide, even while another clip is playing.
- prime(films.get(n+1))
+ current=n
+ decoders()
+ pump()
 }
+async function checkShell(){
+ try{
+  if(!navigator.serviceWorker?.controller||!await caches.has(shellCacheName))return
+  const cache=await caches.open(shellCacheName)
+  const saved=await Promise.all(['./','assets/cover.efa0989481.webp'].map(k=>cache.match(k)))
+  shellReady=saved.every(Boolean)
+  status()
+ }catch{}
+}
+async function enableOffline(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext)return
+ try{
+  await checkShell()
+  if(!navigator.onLine&&shellReady)return
+  await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+  await navigator.serviceWorker.ready
+  await checkShell()
+ }catch{}
+}
+function bootstrap(){
+ if(running)return
+ running=true
+ status()
+ restore(++generation)
+ if(loaded)enableOffline()
+}
+function stopQueue(){
+ running=false;generation++;hydrated=false
+ cancelIdle()
+ job?.controller.abort()
+ job=null
+ for(const slot of clips.values()){unload(slot.video);URL.revokeObjectURL(slot.url)}
+ clips.clear()
+ failures.clear()
+}
+if(!loaded)addEventListener('load',()=>{loaded=true;pump();enableOffline()},{once:true})
+try{navigator.serviceWorker?.addEventListener('controllerchange',checkShell)}catch{}
+addEventListener('online',()=>{failures.clear();status();pump();enableOffline()})
+addEventListener('offline',()=>{cancelIdle();if(job&&!job.saving)job.controller.abort();status()})
+bootstrap()
 function dispose(item){
  if(!item||item.disposed)return
  item.disposed=true
@@ -1086,8 +1253,6 @@ function enter(){
   play()
  }else{
   animate()
-  // A late first visit may become a replay. Do not compete with the next movie.
-  if(!films.has(n+1))prime(c)
  }
 }
 function makeScene(canvas,films,index,scale){
@@ -1410,14 +1575,9 @@ document.addEventListener('visibilitychange',()=>{
 })
 window.addEventListener('pagehide',()=>{
  dismiss()
- for(const slot of clips.values()){
-  slot.controller?.abort()
-  unload(slot.video)
-  if(slot.url)URL.revokeObjectURL(slot.url)
- }
- clips.clear()
+ stopQueue()
 })
-window.addEventListener('pageshow',e=>{if(e.persisted)enter()})
+window.addEventListener('pageshow',e=>{if(e.persisted){bootstrap();enter()}})
 window.addEventListener('beforeprint',()=>dismiss())
 enter()
 })()
